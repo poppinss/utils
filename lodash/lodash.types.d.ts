@@ -30,6 +30,12 @@ declare module '@poppinss/utils/lodash' {
     has: <T>(object: T, path: PropertyNames) => boolean
     get: (object: any, path: PropertyNames, defaultValue?: any) => any
     set: (object: any, path: PropertyNames, value: any) => any
+    setWith: (
+      object: any,
+      path: PropertyNames,
+      value: any,
+      customizer?: (nsValue: any, key: string, nsObject: any) => any
+    ) => any
     unset: (object: any, path: PropertyNames) => boolean
     mergeWith: (object: any, ...otherArgs: any[]) => any
     merge: (object: any, ...otherArgs: any[]) => any
