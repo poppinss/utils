@@ -103,6 +103,12 @@ test.group('MessageBuilder | verify', () => {
     assert.isNull(message.verify(JSON.stringify('foo')))
   })
 
+  test('return null when message is not valid JSON', ({ assert }) => {
+    const message = new MessageBuilder()
+    assert.isNull(message.verify('foo'))
+    assert.isNull(message.verify('{"message":'))
+  })
+
   test('return message when not expired', ({ assert }) => {
     const message = new MessageBuilder()
     assert.equal(message.verify(message.build(22, '10 hours')), 22)
