@@ -50,7 +50,15 @@ export class MessageBuilder {
    * Verifies the message for expiry and purpose.
    */
   verify<T extends any>(message: any, purpose?: string): null | T {
-    const parsed = safeParse(message)
+    let parsed: any
+    try {
+      parsed = safeParse(message)
+    } catch {
+      /**
+       * The message is not valid JSON
+       */
+      return null
+    }
 
     /**
      * After JSON.parse we do not receive a valid object
